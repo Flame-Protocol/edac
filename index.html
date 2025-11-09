@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaultGuard Enterprise Solutions - Post-Quantum Digital Asset Custody</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1a3a52;
+            --secondary-color: #2e5c7f;
+            --accent-color: #4a90d9;
+            --light-bg: #f8f9fa;
+            --dark-text: #1a1a1a;
+            --medium-text: #4a4a4a;
+            --light-text: #6c757d;
+            --border-color: #dee2e6;
+            --success-color: #28a745;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-text);
+            background-color: #ffffff;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-subtitle {
+            font-size: 0.75rem;
+            opacity: 0.9;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .quantum-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* CTA Buttons */
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-icon {
+            font-size: 1.2rem;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Section */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .section-light {
+            background-color: var(--light-bg);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--medium-text);
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Feature Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .feature-description {
+            color: var(--medium-text);
+            line-height: 1.7;
+        }
+
+        /* Tech Stack Section */
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .tech-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .tech-label {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--light-text);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .tech-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .tech-description {
+            font-size: 0.9rem;
+            color: var(--medium-text);
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-top: 2rem;
+        }
+
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th {
+            background: var(--primary-color);
+            color: white;
+            padding: 1.25rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tr:hover {
+            background: var(--light-bg);
+        }
+
+        .check-icon {
+            color: var(--success-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .times-icon {
+            color: #dc3545;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Resources Section */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .resource-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .resource-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        .resource-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .resource-description {
+            color: var(--medium-text);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .resource-meta {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--light-text);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-item-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-item-value {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-text);
+            color: white;
+            padding: 3rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--medium-text);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                display: flex;
+                gap: 1rem;
+            }
+
+            nav a {
+                margin-left: 0;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .feature-grid,
+            .resources-grid,
+            .tech-stack {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* Security Badge */
+        .security-badges {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .security-badge {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .security-badge-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .security-badge-text {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--medium-text);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div>VaultGuard</div>
+                <div class="logo-subtitle">Enterprise Solutions</div>
+            </div>
+            <nav>
+                <a href="#features">Features</a>
+                <a href="#technology">Technology</a>
+                <a href="#resources">Resources</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content animate-in">
+            <div class="quantum-badge">🔐 Post-Quantum Secure</div>
+            <h1>Enterprise Digital Asset Custody</h1>
+            <p class="hero-subtitle">Institutional-Grade, Quantum-Resistant Security</p>
+            <p class="hero-description">
+                The only post-quantum digital asset custody solution built for wealth management firms, 
+                family offices, and institutional custodians. Secure your clients' assets for the next 50 years.
+            </p>
+            <div class="cta-buttons">
+                <a href="#resources" class="btn btn-primary">
+                    <span class="btn-icon">📄</span>
+                    Download White Paper
+                </a>
+                <a href="#contact" class="btn btn-secondary">
+                    <span class="btn-icon">📞</span>
+                    Schedule Consultation
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="section-light">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">128-bit</div>
+                    <div class="stat-label">Quantum Security</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">99%</div>
+                    <div class="stat-label">Cost Reduction vs HSM</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Year Security Horizon</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">23%</div>
+                    <div class="stat-label">AUM Retention Increase</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <div class="container">
+            <h2 class="section-title">Why VaultGuard?</h2>
+            <p class="section-subtitle">
+                Purpose-built for institutional custody with quantum-resistant cryptography, 
+                regulatory compliance, and comprehensive wealth management capabilities.
+            </p>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3 class="feature-title">Post-Quantum Security</h3>
+                    <p class="feature-description">
+                        SPHINCS+ hash-based signatures provide 128-bit quantum security, protecting assets 
+                        against both classical and quantum computing threats. Secure today, secure forever.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3 class="feature-title">Cost-Effective</h3>
+                    <p class="feature-description">
+                        YubiKey hardware tokens cost $50 vs $15,000+ for traditional HSMs. 
+                        Achieve enterprise-grade security at 99% lower cost without compromising protection.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔑</div>
+                    <h3 class="feature-title">YubiKey Integration</h3>
+                    <p class="feature-description">
+                        Physical touch requirement prevents remote signing attacks. Air-gap friendly with 
+                        NFC transfer. FIPS 140-2 Level 2 certified secure element.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Memory-Hard Key Derivation</h3>
+                    <p class="feature-description">
+                        Argon2id with 2GB memory cost makes GPU and ASIC attacks economically infeasible. 
+                        1000x stronger protection than standard PBKDF2.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Multi-Asset Support</h3>
+                    <p class="feature-description">
+                        Bitcoin, Ethereum, Solana, Cardano, Polkadot and more. Custom smart contract 
+                        integration for SPHINCS+ verification on each blockchain.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">✅</div>
+                    <h3 class="feature-title">Regulatory Compliance</h3>
+                    <p class="feature-description">
+                        Comprehensive audit trails, SOC 2 physical security protocols, and institutional 
+                        governance structures. Built for RIAs, family offices, and custodians.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section id="technology" class="section-light">
+        <div class="container">
+            <h2 class="section-title">Our Technology Stack</h2>
+            <p class="section-subtitle">
+                Built on NIST-standardized post-quantum cryptography with best-in-class key derivation and hardware security.
+            </p>
+
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <div class="tech-label">Signatures</div>
+                    <div class="tech-name">SPHINCS+-SHAKE-128f</div>
+                    <p class="tech-description">
+                        NIST PQC standard, hash-based signatures. 128-bit quantum security, 
+                        stateless design.
+                    </p>
+                </div>
+
+                <div class="tech-item">
+                    <div class="tech-label">Key Derivation</div>
+                    <div class="tech-name">Argon2id</div>
+                    <p class="tech-description">
+                        Winner of Password Hashing Competition. 2GB memory-hard, 
+                        GPU/ASIC resistant.
+                    </p>
+                </div>
+
+                <div class="tech-item">
+                    <div class="tech-label">Hash Function</div>
+                    <div class="tech-name">SHAKE128</div>
+                    <p class="tech-description">
+                        SHA-3 extendable output function. Variable-length output, 
+                        flexible key material generation.
+                    </p>
+                </div>
+
+                <div class="tech-item">
+                    <div class="tech-label">Hardware Storage</div>
+                    <div class="tech-name">YubiKey 5 Series</div>
+                    <p class="tech-description">
+                        FIPS 140-2 Level 2 certified. Physical touch requirement, 
+                        CC EAL 6+ secure element.
+                    </p>
+                </div>
+            </div>
+
+            <div class="security-badges">
+                <div class="security-badge">
+                    <div class="security-badge-icon">🏆</div>
+                    <div class="security-badge-text">NIST PQC Standard</div>
+                </div>
+                <div class="security-badge">
+                    <div class="security-badge-icon">✓</div>
+                    <div class="security-badge-text">FIPS 140-2 Level 2</div>
+                </div>
+                <div class="security-badge">
+                    <div class="security-badge-icon">🔒</div>
+                    <div class="security-badge-text">SOC 2 Compliant</div>
+                </div>
+                <div class="security-badge">
+                    <div class="security-badge-icon">🛡️</div>
+                    <div class="security-badge-text">128-bit Quantum Security</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">VaultGuard vs Traditional Solutions</h2>
+            <p class="section-subtitle">
+                See how our post-quantum architecture compares to traditional HSM-based custody systems.
+            </p>
+
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Traditional HSM</th>
+                            <th>VaultGuard PQ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Quantum Security</strong></td>
+                            <td><span class="times-icon">✗</span> 0-bit (broken by Shor's)</td>
+                            <td><span class="check-icon">✓</span> 128-bit quantum-resistant</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hardware Cost</strong></td>
+                            <td>$15,000 - $100,000</td>
+                            <td><span class="check-icon">✓</span> $50 per YubiKey</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Setup Time</strong></td>
+                            <td>2-4 weeks</td>
+                            <td><span class="check-icon">✓</span> Days</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Infrastructure Required</strong></td>
+                            <td>Network, power, cooling, rack space</td>
+                            <td><span class="check-icon">✓</span> None (USB device)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Key Derivation</strong></td>
+                            <td>PBKDF2 (GPU-vulnerable)</td>
+                            <td><span class="check-icon">✓</span> Argon2id (GPU-resistant)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Air-Gap Friendly</strong></td>
+                            <td><span class="times-icon">✗</span> Network device</td>
+                            <td><span class="check-icon">✓</span> USB/NFC transfer</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Physical Touch Requirement</strong></td>
+                            <td><span class="times-icon">✗</span> Remote signing possible</td>
+                            <td><span class="check-icon">✓</span> Touch required (prevents remote attacks)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>50-Year Security Horizon</strong></td>
+                            <td><span class="times-icon">✗</span> Quantum threat by 2035-2045</td>
+                            <td><span class="check-icon">✓</span> Post-quantum secure</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="section-light">
+        <div class="container">
+            <h2 class="section-title">Technical Resources</h2>
+            <p class="section-subtitle">
+                Comprehensive technical documentation for institutional decision-makers and technical teams.
+            </p>
+
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">📘</div>
+                    <h3 class="resource-title">Enterprise White Paper</h3>
+                    <p class="resource-description">
+                        Complete custody solution overview including architecture, security infrastructure, 
+                        implementation framework, compliance considerations, and economic modeling.
+                    </p>
+                    <div class="resource-meta">
+                        <span>📄 48 pages</span>
+                        <span>⏱️ 30-45 min read</span>
+                    </div>
+                    <a href="Enterprise_Digital_Asset_Custody_White_Paper.pdf" download class="btn btn-primary">
+                        <span class="btn-icon">⬇️</span>
+                        Download White Paper
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">🔬</div>
+                    <h3 class="resource-title">Technical Comparison</h3>
+                    <p class="resource-description">
+                        In-depth analysis comparing traditional cryptography (ECDSA/BIP32/HSM) with 
+                        post-quantum architecture (SPHINCS+/Argon2/YubiKey). Essential for technical teams.
+                    </p>
+                    <div class="resource-meta">
+                        <span>📄 67 pages</span>
+                        <span>⏱️ 60-90 min read</span>
+                    </div>
+                    <a href="Cryptographic_Technology_Comparison.pdf" download class="btn btn-primary">
+                        <span class="btn-icon">⬇️</span>
+                        Download Comparison
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Get Started Today</h2>
+            <p class="section-subtitle" style="color: rgba(255,255,255,0.9);">
+                Schedule a confidential consultation to discuss your firm's requirements and 
+                learn how VaultGuard can secure your digital asset custody operations.
+            </p>
+
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="contact-item-icon">📧</div>
+                    <div class="contact-item-title">Email</div>
+                    <div class="contact-item-value">
+                        <a href="mailto:institutional@vaultguard.com">institutional@vaultguard.com</a>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-item-icon">📞</div>
+                    <div class="contact-item-title">Phone</div>
+                    <div class="contact-item-value">
+                        <a href="tel:+18552878639">+1 (855) CUSTODY</a>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-item-icon">🌐</div>
+                    <div class="contact-item-title">Website</div>
+                    <div class="contact-item-value">
+                        <a href="https://flame-protocol.github.io">flame-protocol.github.io</a>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem;">
+                <a href="#resources" class="btn btn-primary" style="font-size: 1.1rem; padding: 1.25rem 2.5rem;">
+                    <span class="btn-icon">📄</span>
+                    Download Technical Documentation
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>VaultGuard Enterprise</h3>
+                <p>Post-quantum digital asset custody for institutional clients.</p>
+                <p style="margin-top: 1rem;">© 2025 VaultGuard Enterprise Solutions.<br>All rights reserved.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Technology</h3>
+                <a href="#technology">SPHINCS+ Signatures</a>
+                <a href="#technology">Argon2id Key Derivation</a>
+                <a href="#technology">SHAKE128 Hash Functions</a>
+                <a href="#technology">YubiKey Storage</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <a href="Enterprise_Digital_Asset_Custody_White_Paper.pdf" download>White Paper</a>
+                <a href="Cryptographic_Technology_Comparison.pdf" download>Technical Comparison</a>
+                <a href="#features">Features Overview</a>
+                <a href="#contact">Schedule Consultation</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <p>This website is provided for informational purposes only. Digital assets are subject to significant risk. Consult qualified advisors before implementation.</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>VaultGuard Enterprise Solutions - Securing Digital Assets for the Quantum Era</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe feature cards and other elements
+        document.querySelectorAll('.feature-card, .resource-card, .tech-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
